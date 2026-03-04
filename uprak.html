@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Aplikasi Nilai & Rapor Sederhana</title>
+
+  <!-- ================== DESAIN (CSS) ================== -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: #ffffff;
+      width: 95%;
+      max-width: 1000px;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .student-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .student-info input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    thead {
+      background: #4facfe;
+      color: white;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #eee;
+    }
+
+    tbody tr:hover {
+      background: #f2faff;
+    }
+
+    input.nilai {
+      width: 70px;
+      padding: 6px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #4facfe;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn:hover {
+      background: #3a9cf5;
+    }
+
+    .result {
+      margin-top: 25px;
+      padding: 20px;
+      background: #f7fbff;
+      border-radius: 12px;
+    }
+
+    .result p {
+      margin: 6px 0;
+      font-size: 16px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    @media (max-width: 600px) {
+      th, td {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>📘 Aplikasi Nilai & Rapor</h1>
+    <p class="subtitle">Sistem Rapor Sederhana Sekolah</p>
+
+    <!-- ================== DATA SISWA ================== -->
+    <div class="student-info">
+      <input type="text" id="nama" placeholder="Nama Lengkap (ketik)">
+      <input type="text" id="kelas" placeholder="Kelas">
+    </div>
+
+    <!-- ================== TABEL NILAI ================== -->
+    <table>
+      <thead>
+        <tr>
+          <th>Mata Pelajaran</th>
+          <th>Tugas</th>
+          <th>Ujian</th>
+          <th>Nilai Akhir</th>
+          <th>Predikat</th>
+        </tr>
+      </thead>
+      <tbody id="tabelNilai">
+        <tr>
+          <td>Agama</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>PJOK</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Bahasa Indonesia</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Bahasa Inggris</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Seni Budaya</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>PKN</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Informatika</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Matematika Lanjutan</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Matematika Wajib</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Fisika</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Kimia</td>
+          <td><input class="nilai" type="number"></td>
+          <td><input class="nilai" type="number"></td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ================== TOMBOL ================== -->
+    <button class="btn" onclick="hitungNilai()">Hitung Nilai & Rapor</button>
+
+    <!-- ================== HASIL RAPOR ================== -->
+    <div class="result" id="hasil">
+      <p><strong>Nama:</strong> </p>
+      <p><strong>Kelas:</strong> -</p>
+      <p><strong>Rata-rata Nilai:</strong> -</p>
+    </div>
+
+    <footer>
+      © 2026 Sistem Rapor Sederhana
+    </footer>
+  </div>
+
+  <!-- ================== LOGIKA (JAVASCRIPT) ================== -->
+  <script>
+    function predikat(nilai) {
+      if (nilai >= 90) return "A";
+      if (nilai >= 80) return "B";
+      if (nilai >= 70) return "C";
+      return "D";
+    }
+
+    function hitungNilai() {
+      const rows = document.querySelectorAll("#tabelNilai tr");
+      let total = 0;
+      let jumlahMapel = 0;
+
+      rows.forEach(row => {
+        const tugas = row.children[1].querySelector("input").value;
+        const ujian = row.children[2].querySelector("input").value;
+
+        if (tugas !== "" && ujian !== "") {
+          const nilaiAkhir = (parseInt(tugas) + parseInt(ujian)) / 2;
+          row.children[3].innerText = nilaiAkhir.toFixed(1);
+          row.children[4].innerText = predikat(nilaiAkhir);
+
+          total += nilaiAkhir;
+          jumlahMapel++;
+        }
+      });
+
+      const nama = document.getElementById("nama").value || "-";
+      const kelas = document.getElementById("kelas").value || "-";
+      const rataRata = jumlahMapel ? (total / jumlahMapel).toFixed(1) : "-";
+
+      document.getElementById("hasil").innerHTML = `
+        <p><strong>Nama:</strong> ${nama}</p>
+        <p><strong>Kelas:</strong> ${kelas}</p>
+        <p><strong>Rata-rata Nilai:</strong> ${rataRata}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
